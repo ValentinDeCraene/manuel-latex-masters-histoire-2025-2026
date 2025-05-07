@@ -1,0 +1,908 @@
+%-------------------------------------------------------------------------------------
+
+% VEUILLEZ COPIER CE DOCUMENT ET LE RENOMMER DANS VOTRE INTERFACE PRINCIPALE OVERLEAF
+
+% --------------------------------------------------------------------------------------
+%Préambule du document
+% ATTENTION: bien penser à sélectionner XeLaTeX en moteur de compilateur (Menu > Compiler > XeLaTeX)
+
+\documentclass{book}% Déclaration de la classe du document
+\usepackage{fontspec}
+\usepackage[french]{babel}% Gestion des langues
+\usepackage{graphicx} % Required for inserting images
+\usepackage{fontenc}
+\usepackage{csquotes}% Gestion des citations dans le corps du texte
+\usepackage{lscape}% Environnement de mode paysage
+\usepackage{pdflscape}% Paysage dans le PDF
+\usepackage{float}% Package pour gérer le positionnement des images et tableaux
+\usepackage{tocbibind}% Permet d'ajouter la bibliographie dans la table des matière
+\usepackage[style=verbose-trad3, hyperref, backend=biber, dashed=false]{biblatex}% Package de gestion de la bibliographie
+\usepackage{lettrine}
+\usepackage[automake,acronym,toc]{glossaries}%Gestion des glossaires et listes d'acronymes
+
+\makeglossaries% Commande de déclaration des acronymes
+\newacronym{meshs}{MESHS}{Maison Européenne des Sciences de l'Homme et de la Société}%Exemple d'une entrée d'un acronyme
+\newglossaryentry{meta}{name=métadonnée,description={donnée servant à définir ou décrire une autre donné quel que soit son support}}
+
+\usepackage{imakeidx}%Package de gestion des index
+\makeindex[name=lieux,title=Index des noms de lieux]%Commande de déclaration d'un index
+
+\usepackage{hyperref}%Package de gestion des renvois, TOUJOURS EN DERNIER DANS L'APPEL DES PACKAGES
+
+\addbibresource{bib/bibliographie.bib}%Commande d'appel du fichier bibliographique
+
+
+% Métadonnées du document
+
+
+\title{\textbf{Introduction par la pratique à \LaTeX pour les sciences historiques.\\
+Manuel de formation à destination des chercheurs et étudiants}}
+
+\author{Valentin de Craene\thanks{Ingénieur d'études en humanités numériques - chargé du traitement des données scientifiques - MESHS/CNRS (UAR 3185). ORCID~: 0000-0002-6019-2572} et Valentin Mériaux\thanks{Doctorant en histoire - IRHiS (UMR 8529). ORCID~: 0009-0004-7969-9009}}
+\date{Date de dernière mise à jour:\\\today}
+
+\begin{document} %Début du corps du texte
+\maketitle %Commande pour générer la page de titre
+\thispagestyle{empty} % Supprimer le numéro de page après le titre
+
+\frontmatter
+
+\chapter{Avant-propos}
+\lettrine{C}e document est issu du cours d'introduction à \LaTeX donné pour les étudiantes et étudiants du master \og{}Histoire Européenne\fg{} de l'université de Lille durant l'année universitaire 2024-2025. Il se présente comme un modeste manuel regroupant l'ensemble des commandes et environnements appris en cours, ainsi que quelques \emph{focus} complémentaires sur les bonnes pratiques de balisage et gestion d'un projet. Il a vocation à être lu et exploré au sein d'un éditeur \LaTeX afin de pouvoir comprendre le code associé, tel qu'Overleaf.\\ %Nous recommandons donc aux lecteurs de se munir du code disponible dans ce \textit{repository}~: [URL github]\\
+
+
+Ce manuel numérique n'a nullement vocation à se substituer à la lecture consciencieuse de la documentation \LaTeX ou à d'autres travaux plus complets (voir bibliographie). Il se présente simplement comme une approche du langage \LaTeX \og{}par la pratique \fg{}, pour un public d'historiens non spécialistes de l'édition numérique ou de l'encodage des textes.\\
+
+
+Le présent document et le cours associé se fondent en grande partie sur une formation assurée par les auteurs, Valentin de Craene (ingénieur en humanités numériques - MESHS), Valentin Mériaux (doctorant en histoire à l'Institut de Recherches Historiques du Septentrion - IRHiS) et Ada Chmilevschi (ingénieure de la Plateforme Universitaire des Données de Lille - PUDL) en juin 2024 pour le public des chercheurs associés à la Maison Européenne des Sciences de l'Homme et de la Société (MESHS).
+\mainmatter
+
+\chapter{Commandes typographiques et gestion des envrionnements}
+\section{Écrire en \LaTeX}
+
+
+
+Un document \LaTeX~se présente en deux parties majeures~: le \textbf{préambule} du texte et le \textbf{texte} lui-même. 
+Le préambule sert à la déclaration de toutes les informations nécessaires au logiciel pour interpréter le texte qui suit ainsi que les métadonnées associées au document. 
+Pour commencer et terminer la partie texte qui constitue notre document, on utilise~: 
+
+\begin{verbatim}
+ 
+    \begin{document} --> Voici la commande de début 
+
+Notre texte s'écrit ici. 
+    
+    \end{document} --> Voici la commande de fin.
+\end{verbatim}
+
+\subsection{Commandes typographiques et d'emphase}
+
+\subsubsection{Paragraphes, retour à la ligne et typographie}
+Pour créer un nouveau paragraphe, on effectue un saut de ligne.\\
+
+
+Pour effectuer et forcer un saut de ligne, on utilise le double \textit{antislash} (\addslash\addslash): 
+Lorem ipsum dolor sit amet\\
+Lorem ipsum dolor sit amet\\
+
+
+
+Observons le paragraphe suivant:\\
+Lorem ipsum dolor sit amet, \textbf{ceci est un texte en gras}, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. \textit{ceci est un texte en italique} orci porta non.
+\underline{Ceci est un texte souligné} magna etiam tempor orci eu lobortis.
+\textbf{\textit{On peut appliquer deux commandes de mises en forme en même temps,}} Risus viverra adipiscing at in tellus. Sit amet porttitor eget dolor morbi. Accumsan lacus vel facilisis volutpat\textsubscript{on peut faire cela aussi en indice} est velit egestas dui \textsc{en petites capitales}\textsuperscript{et même en exposant}.\\
+
+Nous avons utilisé ici quelques commandes typographiques classiques:
+\begin{verbatim}
+    \textbf{texte} --> mise en gras (Ctrl+B)
+    \textit{texte} --> mise en italique (Ctrl+I)
+    \underline{texte} --> souligner (Ctrl+U). À utiliser avec parcimonie.
+    \textsubscript{texte} --> mise en l'indice
+    \textsuperscript{texte} --> mise en exposant
+    \textsc{texte} --> mise en petites capitales
+    
+\end{verbatim}
+
+
+\subsubsection{Mise en emphase}
+\emph{Ceci est une mise en emphase, traduite typographiquement par une mise en italique}.\\
+
+On préfère utiliser l'emphase en \LaTeX~ à la mise en forme typographique lorsque cela est possible car:
+\begin{itemize}
+    \item cela permet d'indiquer un intention sémantique (mettre en valeur une chaîne de caractère) et non un simple style
+    \item cela garantie une cohérence typographique puis \LaTeX~ gérera automatiquement l'apparence en fonction du contexte\\
+\end{itemize}
+
+
+La commande est la suivante:
+\begin{verbatim}
+    \emph{texte en emphase}
+\end{verbatim}
+
+\subsection{Gestion de la typographie française et internationale}
+
+\LaTeX~ permet d'assurer une mise en conformité ortho-typographique du texte scientifique d'après les normes françaises (nous nous référons au \href{https://www.sudoc.fr/067262252}{Lexique des règles typographiques en usage à l'Imprimerie nationale}) ou internationales. Nous listons ci-dessous quelques exemples couramment rencontrés en Histoire~:
+
+Pour les tirets~: peut-être (quart de cadratin)~; 1880--1890 (demi-cadratin)~; Lorem ipsum dolor sit amet --- une belle incise --- lorem ipsum dolor sit amet. 
+
+% Voir le Lexique des normes typographiques françaises par l'Imprimerie nationale + manuel d'édition critique des textes contemporains par Christine Nougaret et Élisabeth Parinet de l'ENC
+
+\begin{verbatim}
+    Quart de cadratin (utilisés dans les mots composés par exemple) : - 
+    Demi-cadratin (utilisés pour des plages de dates) : --
+    Cadratin (utilisés pour les incises) : ---
+\end{verbatim}
+
+% guillemets français avec babel french
+Pour appliquer des guillemets français (doubles chevrons), on utilise un \emph{package} complémentaire nommé \textbf{babel}:
+\og{}les beaux guillemets français\fg{} 
+
+La numérotation française s'effectue via ce même \emph{package} babel.~:
+\\ 1\iere{}, 2\ieme{} \\
+\primo, \secundo \\
+\no, \nos, \No, \Nos
+
+Les commandes utilisées sont les suivantes~:
+\begin{verbatim}
+    1\iere{}, 2\ieme{}
+    \primo, \secundo
+    \no, \nos, \No, \Nos
+\end{verbatim}
+
+
+\section{Environnements de base en \LaTeX: liste, citation et verbatim}
+
+Jusqu'à présent, nous avons utilisé des \textbf{commandes} permettant d'effectuer des actions ponctuelles et spécifiques. 
+Les \textbf{environnements} permettent quant à eux de regrouper un passage cohérent du texte pour lui appliquer un même comportement, tel qu'une  mise en page particulière. Un environnement est délimité par une commande de début et de fin comme dans l'exemple qui suit:
+
+\begin{verbatim}
+    \begin{quotation}
+        Ceci est une citation relativement 
+        longue qui se détache du corps du texte
+        et qu'on souhaite mettre en exergue
+    \end{quotation}    
+\end{verbatim}
+Cette commande déclare un environnement cohérent, en l'occurrence une citation longue (plus de 2 lignes), qui sera mise en forme via une marge plus importante.
+
+\subsection{Les environnements de liste}
+Deux types de listes sont disponibles en \LaTeX. La première génère une liste ordonnée et numérotée de 1 à n avec la commande\begin{verbatim}\begin{enumerate}\end{verbatim}
+
+\begin{enumerate}
+    \item élément 1
+    \item élément 2
+    \item élément 3
+\end{enumerate}
+
+La seconde commande crée une liste non ordonnée via la commande\begin{verbatim}\begin{itemize}\end{verbatim}
+
+\begin{itemize}
+    \item élément 1
+    \item élément 2
+    \item élément 3\\
+\end{itemize}
+
+Il est aussi possible d'imbriquer les listes et les types de listes (une liste ordonnée dans une liste non ordonnée):\\
+
+\begin{itemize}
+    \item Item 1: \begin{enumerate}
+        \item Sous-item 1
+        \item Sous-item 2
+    \end{enumerate}
+    \item Item 2\\
+\end{itemize}
+
+Il est également possible d'établir des listes descriptives (adaptées aux chronologies en Histoire) avec l'environnement \emph{description}~:
+
+\begin{description}
+    \item[1453] Prise de Constantinople
+    \item[1515] Marignan
+    \item[14 Juillet 1789] Prise de la Bastille\\
+\end{description}
+
+\subsection{Les environnements de citations et verbatim}
+
+Comme nous l'avons vu précédemment, les citations courtes peuvent être mises en entre \og{}guillemets français\fg{} avec les commandes \begin{verbatim}
+    \og{} et \fg{}
+\end{verbatim} du package Babel ou avec la commande \emph{enquote} du package csquotes. 
+Les citations longues (supérieures à plusieurs lignes) doivent être insérées dans l'environnement quotation~:\\
+\begin{verbatim}
+\begin{quotation}
+        Ceci est une citation relativement longue.
+        Elle se détache du corps du texte. 
+        Ce qui permet de la mettre en exergue. 
+\end{quotation}
+\end{verbatim}
+
+Avec le package \emph{csquotes}, on peut également intégrer des commandes pour indiquer dans un environnement quotation quand une citation est tronquée ou modifiée avec les commandes \emph{textelp} et \emph{textins}. 
+
+\begin{quotation}
+    Ceci est une citation \textelp{Là on peut décrire le contenu de la troncature} tronquée.
+    Ceci est une citation \textins{modifiée}, mais qui reprend son cours.
+\end{quotation}
+
+L'environnement verbatim (largement utilisé dans ce manuel pour présenter les commandes) permet d'afficher le code informatique (dont un encodage \LaTeX) sans l'interpréter et l'exécuter~: 
+
+\begin{verbatim}
+    \usepackage{babel} (n'éxecute pas l'import du package Babel car la commande
+    se trouve dans l'environnement verbatim)
+\end{verbatim}
+
+\subsection{Les environnements de tables}
+
+Les tableaux sont eux aussi des environnements spécifiques qu'il faut déclarer avec la commande \begin{verbatim}
+    \begin{tabular}
+\end{verbatim}\
+\begin{tabular}{|c|c|c}
+   première colonne  & deuxième colonne \\
+    donnée 1 & donnée 2 \\
+    données 3 & données 3 \\
+\end{tabular}\\
+
+Ceci est un tableau généré via l'ajout rapide d'Overleaf (\emph{Insert Table}). Si l'on veut faire apparaître le tableau dans la table des matières, il est nécessaire de déclarer un environnement \cite{}\emph{table} spécifique, contenant lui-même \emph{tabular}:\\
+
+\begin{table}[h]
+    \centering\cite{DocumentationOverleaf}
+    \begin{tabular}{ccc}
+        Première colonne & Deuxième colonne  & 3e colonnes \\
+        1 & 2 & 3\\
+        4 & 5 & 6\\
+    \end{tabular}
+    \caption{Exemple d'un tableau}
+    \label{tab:exemple tableau Overleaf}
+\end{table}
+
+Il est possible d'ajouter des bordures horizontales en précisant la commande hline à la fin de chaque ligne, d'ajouter une légende:\\
+\begin{table}[h]
+    \centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+   a & a & a &a \\ \hline
+   b&b&b&b\\ \hline
+   c & \multicolumn{3}{c|}{texte}\\ \hline 
+\end{tabular}
+\caption{Exemple d'un tableau avec bordures horizontales}
+    \label{tab:exemple tableau hlines}
+\end{table}
+
+Avec le package \emph{longtable}, on peut gérer des tableaux créés sur plusieurs pages.
+
+
+
+\section{Gestion des images et paramètres}
+
+L'insertion de figures (images) s'effectue par la déclaration d'un environnement spécifique nommé \emph{figure}:
+
+\begin{verbatim}
+    \begin{figure}
+\end{verbatim}
+
+Avec Overleaf, il faut d'abord téléverser l'image au format jpeg ou png dans le gestionnaire de fichiers (voir ci-dessous pour les bonnes pratiques), puis déclarer l'environnement et indiquer l'emplacement (le chemin de fichier) de l'image dans la commande \begin{verbatim}
+    \includegraphics{}
+\end{verbatim}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[scale=0.05]{images/ADN_B_6234_05.jpg}
+    \caption{Registre du bailliage de Lille (ADN B 6234, f°5)}
+    \label{fig:Registre du bailliage de Lille (ADN B 6234, f°5)}
+\end{figure}
+
+L'environnement \emph{figure} contient:
+\begin{itemize}
+    \item un paramètre de positionnement (voir focus ci-dessous) 
+    \item la commande principale d'import de l'image: includegrapics. La taille de l'image est gérée de plusieurs manières:
+    \begin{itemize}
+        \item En précisant une largeur et une hauteur spécifique en centimètre (ex: [width=5cm, height=4cm])
+        \item En utilisant un paramètre de mise à l'échelle avec [scale=0.5] (de 0.01 à n) en valeur absolue.
+    \end{itemize}
+    \item la commande caption permettant d'ajouter une légende
+    \item la commande label permettant de créer un lien vers l'image \\
+\end{itemize}
+
+\fbox{\begin{minipage}{\textwidth}
+    Focus sur les paramètres de positionnement:
+\begin{itemize}
+    \item h: place la figure approximativement à cet endroit
+    \item t: place la figure en haut de page
+    \item b: place la figure en bas de page
+    \item p: place la figure sur une page à part entière
+    \item H: place la figure exactement à l'endroit indiqué. Nécessite le package float.\\
+\end{itemize}
+\end{minipage}}
+
+\chapter{De la gestion à la structuration des documents}
+
+\section{Structuration d'un projet dans Overleaf}
+
+Il est recommandé d'adopter une gestion des fichiers modulaire par arborescence, en créant des sous-dossiers spécifiques pour les images et la bibliographie.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{images/schema_latex_orga.png}
+    \caption{Gestion de l'arborescence des fichiers dans Overleaf}
+    \label{fig:gestion_arbo_overleaf}
+\end{figure}
+
+De même, il est possible et souhaitable d'écrire son texte en plusieurs fichiers. 
+Cela a l'avantage de pouvoir suivre la structuration de la pensée. 
+Par exemple, une thèse sera divisée en parties, elles-mêmes divisées en chapitres, eux-mêmes en sous-parties et ainsi de suite.
+Or, tout écrire dans un seul et même fichier pourra rendre peu pratique l'éditeur de texte de \LaTeX. 
+
+On peut donc rédiger par exemple chaque chapitre dans des fichiers .tex séparés ; ou bien chaque sous-partie de chapitres. 
+Se pose alors le problème de la réunion de tous les fichiers. 
+C'est pourquoi on utilise un main.tex qui est le fichier principal. 
+Pour ajouter le contenu d'un autre fichier dans le fichier principal, on utilise les commandes \emph{include} ou \emph{input}.
+\begin{verbatim}
+    \include{nom_du_chapitre.tex} -- >  insère directement le contenu
+    d'un fichier externe dans le document principal, comme s'il faisait
+    partie du fichier source initial. Ne commence pas une nouvelle page
+    avant ou après l'insertion.
+
+    \input{nom_du_chapitre.tex} --> ajoute automatiquement un saut de 
+    page et ne peut s'utiliser que dans le corps du texte.
+
+\end{verbatim}
+
+
+\section{Gestion des packages}
+Comme évoqué précédemment, les packages sont des modules spécifiques et complémentaires à \LaTeX qu'il est possible d'importer dans le préambule en déclarant la commande \emph{\textbackslash usepackage\{nomdupackage\}} avec de possibles paramètres. Overleaf utilise une distribution en ligne nommée TeX Live, mise régulièrement à jour, qui recense et met à disposition les packages des utilisateurs. Ces packages sont donc maintenus et validés par la communauté des utilisateurs. Pour plus d'information, voir \url{https://www.overleaf.com/blog/tex-live-2022-now-available}. Par exemple~:
+
+\begin{verbatim}\usepackage{babel}[french]\end{verbatim}
+
+Dans la pratique, il est courant d'avoir sa propre liste de packages que l'on copie-colle dans le préambule de chaque nouveau document. Voici une brève liste de quelques packages courant en SHS et particulièrement en Histoire:\\
+
+
+\fbox{\begin{minipage}{\textwidth}
+        \begin{itemize}
+    \item \textbf{fontspec}: paquet d'encodage permettant la gestion de commandes typographiques et des fontes modernes\\
+    \item \textbf{babel}: paquet de gestion des langues avec déclaration des langues utilisées en paramètre entre crochets. Permet d'utiliser certaines commandes de typographie française (iere, ieme, \ldots)\\
+    \item \textbf{graphicx}: gestion approfondie des images (paramètres supplémentaires à la commande includegraphics)\\
+    \item \textbf{float}: permet de gérer avec plus finesse le positionnement des images\\
+    \item \textbf{fontenc}: gestion des caractères accentués\\
+    \item \textbf{csquotes}: gestion des citations et mise en forme (fonctionne avec babel pour les guillemets français)\\
+     \item lscape: environnement de mode paysage\\
+     \item pdflscape: paysage dans le PDF\\
+    \item \textbf{appendix}: permet de générer des tables des matières en annexes\\
+    \item \textbf{imakeidx}: génération des indexes\\
+    \item \textbf{tocbibind}: ajout de l'index dans la table des matières\\
+    \item \textbf{hyperref}: Toujours en fin d'appel des packages pour éviter les conflits, package de génération des hyperliens et liens internes au document\\
+        \end{itemize}
+\end{minipage}}
+
+
+\section{Structurer un document en \LaTeX}
+\subsection{Arborescence du document scientifique}
+\subsubsection{De la partie d'un ouvrage au paragraphe}
+Avec la classe de document \textbf{book}, le fichier peut se structurer en 6 niveaux principaux d'arborescence, de la partie d'un ouvrage au paragraphe~:
+\begin{itemize}
+    \item La \textbf{partie} d'ouvrage:\begin{verbatim}\part{}\end{verbatim}
+    \item Le \textbf{chapitre}: \begin{verbatim}\chapter{Titre du premier chapitre}\end{verbatim}
+    \begin{itemize}
+        \item Par défaut, la numérotation des chapitres est automatique, de 1 à n. On peut souhaiter faire apparaître un chapitre sans le numéroter tout en lui donnant un titre avec \begin{verbatim}\chapter*{Introduction}\end{verbatim}
+    \end{itemize}
+    \item La  (ou parties d'un chapitre): \begin{verbatim}\section{}\end{verbatim}
+    \item La \textbf{sous-section} (sous-partie d'un chapitre): \begin{verbatim}\subsection{}\end{verbatim}
+    \item La \textbf{sous-sous-section} (sous-sous-partie d'un chapitre): \begin{verbatim}\subsubsection{}\end{verbatim}
+    \item Le \textbf{paragraphe} : \begin{verbatim}\paragraph{}\end{verbatim} (Il s'agit d'un niveau spécifique, et assez rare, d'arborescence, à ne pas confondre avec la rédaction d'un paragraphe via le double retour chariot)
+    %subparagraph
+\end{itemize}
+
+\subsection{Les spécificités de la classe book: \emph{frontmatter, mainmatter, backmatter}}
+\label{Les spécificité de la classe book}
+
+Le \emph{frontmatter} contient l'ensemble des pages avant le début de l'introduction, à savoir le résumé et les remerciements au sein d'un livre ou d'une thèse. Pour cela, on déclare avec la commande du même nom cet environnement, constitué de chapitres non numérotés: 
+
+\begin{verbatim}
+\frontmatter
+
+\chapter{Résumé}
+    Ceci est le résumé
+    
+\chapter{Remerciements}
+\lettrine{M}es remerciements vont tout d'abord à ...
+
+\end{verbatim}
+
+Divers modèles proposent une mise en page du \emph{frontmatter}, à l'instar de celui proposé par l’École nationale des Chartes (voir \url{https://github.com/Jean-Baptiste-Camps/biblatex-enc}).
+Une fois le \emph{frontmatter} terminé, on déclare le début du corps du texte avec la commande \emph{mainmatter}:\\
+\begin{verbatim}
+\mainmatter
+	
+\part{Première partie du l'ouvrage}
+	
+\chapter{Premier chapitre de l'ouvrage}
+ 
+\end{verbatim}
+
+Finalement, le \emph{backmatter} contient l'ensemble des tables et des index permettant de naviguer dans le document. Il se situe traditionnellement après les annexes:
+\begin{verbatim}
+\backmatter
+
+\printindex
+
+\printglossaries
+
+\listoffigures
+
+
+\listoftables
+
+\tableofcontents
+
+\end{document}
+
+\end{verbatim}
+
+\fbox{\begin{minipage}{\textwidth}
+    Ces commandes frontmatter, mainmatter, backmatter ne sont pas obligatoires. Il est néanmoins recommandé de les utiliser, notamment avec la classe book pour ajouter une couche sémantique à la structure logique du document.
+\end{minipage}}
+
+\subsection{Focus: les différents types de documents}
+La toute première ligne de code du document est \begin{verbatim}\documentclass{book}\end{verbatim}
+Il s'agit de la commande de déclaration de type de document qui détermine le comportement et l'apparence générale du document. 
+Un document dont la classe est \emph{article} n'aura pas exactement le même comportement qu'un livre (book).
+Par exemple, un article aura son titre sur la même page que le début du texte et des marges plus restreintes. Les principales classes sont les suivantes:
+\begin{itemize}
+    \item \textbf{article}: articles destinés à la publication et ne contenant que quelques pages
+    \item \textbf{report}: pour des documents un peu plus longs contenant plusieurs chapitres, comme des mémoires de thèse % Il existe normalement une classe memoir assez efficace~: voir https://x0r.fr/blog/70
+    \item \textbf{book}: pour des livres (classe la plus englobante et la plus répandue)
+    \item \textbf{beamer}: pour générer des slides en \LaTeX (il s'agit d'une extension contenue dans la plupart des distributions contemporaines)
+    \item \textbf{lettre}: lettres officielles au format français (développé par l'Observatoire de Genève).\\
+\end{itemize}
+
+La commande de déclaration de la classe peut prendre plusieurs paramètres déterminant la taille de la police principale ([10pt]), la taille du papier([a4paper]) ou l'orientation ([landscape]). Par exemple:
+\begin{verbatim}
+    \documentclass[12pt, a4paper]{book}\end{verbatim} déclare un document livre 
+    dont la police est de 12 points et au format A4 (paramètres par
+    défaut).
+
+
+\section{Métadonnées du document et page de titre}
+
+On entend par \textbf{\glspl{meta}} l'ensemble des informations décrivant le document et permettant d'indexer son contenu. Ce sont des données décrivant des données. 
+Il s'agit principalement dans notre cas du titre, de l'auteur et de la date. 
+Nous pouvons donc remonter dans le préambule de notre document, préciser les métadonnées et régénérer la page de titre avec les commandes suivantes:
+\begin{verbatim}
+\title{Introduction à \LaTeX pour les Sciences Humaines et Sociales}
+\author{Valentin de Craene et Valentin Mériaux}
+\date{\today}
+\begin{document}
+\maketitle
+\end{verbatim}
+
+La commande \emph{maketitle} permet de générer la page de titre automatiquement à partir de  ces métadonnées. La commande \emph{today} permet d'indiquer automatiquement la date du jour. Cependant, il est possible de créer sa propre page de titre en déclarant un environnement \emph{titlepage}:
+\begin{verbatim}
+    \begin{titlepage}
+\end{verbatim}
+
+\section{Gestion des liens internes et externes du document}
+
+Il est possible de renvoyer à une figure déjà insérée dans le corps du texte en indiquant son label via la commande \emph{ref}. Par exemple: \og{} Se référer à l'image \ref{fig:Registre du bailliage de Lille (ADN B 6234, f°5)}\fg{} crée un lien vers la première image insérée plus haut, dans le chapitre 1, première section.\\
+
+Le package \emph{hyperref} permet de gérer la navigation avec plus de finesse, en faisant porter le lien sur une chaîne de caractères. Ex: \hyperref[fig:Registre du bailliage de Lille (ADN B 6234, f°5)]{Voir l'image ci-dessus}.\\
+
+Bien évidemment, il est possible d'insérer des liens url via la commande \emph{url}:
+\url{https://www.meshs.fr}
+La commande \emph{href} fonctionne de la même manière: \href{http://www.meshs.fr}{lien vers le site de la MESHS}.\\
+
+En outre, il est possible de renvoyer à des niveaux de titre spécifiques ou des passage du document en déclarant au préalable un label avec la commande label (déjà présenté pour le cas des images). Par exemple ci-dessous nous avons créé tout d'abord un label pour la sous-section 2.1.2 concernant les spécificités de la classe book, puis nous générons le lien avec la commande ref ou href:
+
+Voir \ref{Les spécificité de la classe book}\\
+
+\section{Enrichir le document: index, glossaire(s)}
+
+\subsection{Générer un glossaire}
+
+\LaTeX~ distingue avec le package \emph{glossaries} les listes d'acronymes des glossaires. Afin de générer un glossaire, il est nécessaire de déclarer l'ensemble des termes à faire apparaître ainsi que leur définition dans le préambule. Ensuite, on peut baliser les éléments nous intéressant via la balise \emph{glspl\{\}}. Le balisage respecte la même logique des acronymes:
+
+\begin{verbatim}
+    \newglossaryentry{meta}{name=métadonnée,description=
+    {donnée servant à définir ou décrire une autre donnée quel
+    que soit son support}}
+    
+    [Dans le corps du texte]
+    
+    Les \glspl{meta} sont la matériau essentiel des données de la recherche.
+    
+\end{verbatim}
+
+Pour faire apparaître le glossaire, on utilise la même commande que pour les acronymes : 
+\begin{verbatim}
+   \printglossaries 
+\end{verbatim}
+
+
+\subsection{Générer un index}
+
+Considérons la phrase suivante: \og{}L'Université de Lille\index[lieux]{Université de Lille} est une des tutelles scientifiques de la \gls{meshs} \fg{}
+
+La génération d'index suit globalement la même logique mais se distingue par un balisage qui peut être classifié afin de générer plusieurs types d'index (des lieux, des personnes). Comme pour les glossaires et acronymes, il faut appeler le package nécessaire, puis déclarer l'index et son éventuel type pour ensuite pouvoir baliser le corps du texte et générer l'index dans les annexes.
+\begin{verbatim}
+[Dans le préambule]
+
+\usepackage{imakeidx}
+\makeindex[name=lieux,title=Index des noms de lieux]
+\usepackage{tocbibind}
+
+[Dans le corps du texte]
+
+L'Université de Lille\index[lieux]{Université de Lille} est une des tutelles
+scientifiques de la \gls{meshs}.
+
+[Dans les annexes]
+
+    \printindex[lieux]
+
+\end{verbatim}
+
+Ces glossaires, listes d'acronymes et index sont généralement insérés dans les annexes.
+
+\section{Les annexes}
+Il est nécessaire d'ajouter l'ensemble des annexes à la fin du document via la commande \emph{appendix}. Cela génère un nouvel environnement séparé du corps du texte dans lequel on vient placer l'index, le glossaire et les tables des matières. Il est nécessaire de déclarer une nouvelle commande pour que les appendices soient renommés \og{}annexes\fg{} en français:
+
+
+\begin{verbatim}
+\renewcommand{\appendixpagename}{Annexes}
+\end{verbatim}
+
+De même, il est préférable de faire apparaître les annexes dans la table des matières. Pour cela, nous pouvons utiliser la commande suivante:
+
+\begin{verbatim}
+\renewcommand{\appendixtocname}{Annexes}
+
+\appendix
+\renewcommand{\appendixpagename}{Annexes}
+\renewcommand{\appendixtocname}{Annexes}
+
+\appendixpage
+\addcontentsline{toc}{part}{Annexes}
+
+\end{verbatim}
+
+\nopagebreak %Commande pour supprimer le saut de page entre deux chapitres
+
+\chapter{Bibliographie et apparat critique du document}
+
+\section{Automatiser la génération de la bibliographie: de Zotero à LaTeX}
+
+\subsection{Paramétrage et principes généraux de biblatex}
+
+En premier lieu, on privilégie l'utilisation et l'usage de \emph{biblatex} dans le cas d'une utilisation avec Overleaf. Il s'agit d'un système et programme moderne de gestion des données bibliographiques. On appelle donc le package dans le préambule puis on indique le fichier au format .bib que le processeur doit traiter~: 
+
+\begin{verbatim}
+    \usepackage{biblatex}
+    \addbibresource{fichier.bib}
+\end{verbatim}
+
+En \LaTeX, la gestion de la bibliographie se fait donc à partir d'un fichier .bib séparé du reste du document qui sert de \og{}base de données bibliographiques\fg{}. 
+Le fichier est structuré sous forme d'une succession d'entrées définies par un type (book, article etc.), une clé unique qui lui sert d'identifiant et enfin des métadonnées qui décrivent la référence en question (title, author etc.).
+
+\subsection{Produire et structurer un fichier .bib}
+
+Il y a plusieurs manières de gérer, structurer et produire ce type de fichier~:
+\begin{itemize}
+    \item en le rédigeant \og{} manuellement \fg{} en respectant la syntaxe et l'encodage du format biblatex
+    \item en utilisant un gestionnaire de données bibliographiques adapté à \LaTeX comme Zotero ou JabRef qui sont plus ergonomiques. Il existe un plugin Zotero qui permet d'exporter sa bibliographie Zotero en la convertissant en .bib~: BetterBibTex. 
+\end{itemize}
+
+% Ajouter un encart sur l'installation de BetterBibTex : plug-in Zotero > sélection de la collection > export en Better Bib Tex > upload dans Overleaf
+
+\subsection{Remplir son fichier .bib~: la clef, les entrées et les champs}
+
+
+Chaque entrée se définit par 3 éléments~: un type d'entrées, une clef unique et les champs. Les types d'entrées (comprennons de documents dans la bibliographie) acceptés par le package \emph{biblatex} sont nombreux, diversifiés et bien adaptés aux besoins des sciences historiques. Ceux-ci sont recensés dans la documentation officielle de biblatex~:\url{https://bibtex.eu/types/}. % Peut-être présenter certains types d'entrées les plus communs ? 
+
+La clef sert d'identifiant unique de la référence bibliographique.
+C'est cette clé qui est utilisée dans l'éditeur pour appeler la référence bibliographique en note de bas de page par exemple. Il est primordial que la clé soit unique et non nulle.
+Les types d'entrées les plus utilisés en SHS sont les suivants~: 
+
+\begin{itemize}
+    \item article~: pour les articles scientifiques. 
+    \item book~: pour les livres avec un seul auteur
+    \item incollection~: pour citer seulement des chapitres ou des parties d'un livre, en particulier dans les ouvrages collectifs où les auteurs ne se confondent pas avec les directeurs d'ouvrage. 
+    \item collection~: ouvrage collectif mais avec des parties distinctes par auteur
+    \item phdthesis~: mémoire de thèse (existe aussi une version pour les mémoires de master)
+    \item proceedings et inproceedings~: pour citer des actes de colloque en général, ou une partie des actes de colloque. 
+\end{itemize} 
+
+Il en existe beaucoup d'autres pour des usages spécifiques, comme par exemple les brevets d'invention, des ouvrages non publiés, ect. Pour tout élément ne rentrant pas dans ces catégories, il existe un type d'entrée misc. 
+
+Les champs (métadonnées) les plus communs sont les suivants~: author, title, booktitle, publisher, year, editor, volume et number, pages, address. Chaque type d'entrée a son lot de champs considérés comme obligatoires, et d'autres facultatifs. 
+
+Pour remplir son fichier .bib, on rédige de la manière suivante~: 
+
+\begin{verbatim}
+@article{CléUnique,
+nomDuChamp = {valeur}
+author = {Jean Exemple and John Example and Jean de Lille}
+}
+\end{verbatim}
+
+On voit dans l'exemple ci-dessus que dans le cas où on aurait des auteurs multiples, il suffit d'ajouter le mot clé \emph{and} entre chaque auteur. 
+De même on peut ajouter des particules mais celles-ci doivent obligatoirement être mises en minuscule avant le nom de famille. 
+
+
+\section{Les commandes de gestion bibliographique}
+
+\subsection{Les styles bibliographiques}
+
+\LaTeX~ intègre en son sein divers styles bibliographiques. 
+Dans le cadre d'une recherche en sciences humaines et sociales, les styles à privilégier sont ceux de la famille verbose (verbose, verbose-trad1, verbose-trad2, verbose-trad3, verbose-note, verbose-ibid). Il est donc nécessaire d'ajouter dans l'appel du \emph{package} dans le préambule l'argument \og{}citestyle=verbose\fg{}~:
+
+\begin{verbatim}
+    \usepackage[citesyle=verbose-trad2]{biblatex}
+\end{verbatim}
+
+\subsection{La commande printbibliography}
+Pour afficher la bibliographie, on utilise~:
+\begin{verbatim}
+    \printbibliography
+\end{verbatim}
+
+Cette commande permet d'afficher la bibliographie sous forme de chapitres, en ne prenant que les références qui sont citées dans le document.
+Si on veut que la totalité des références du fichier .bib soit affichée, il faut ajouter~:
+                                                
+\begin{verbatim}
+    \nocite{*} 
+\end{verbatim}
+
+On peut noter également qu'il est possible d'indiquer en champs \emph{options} dans la base bibliographique un \emph{skipbib = true}. 
+Cette option permet de passer sous silence la référence indiquée dans l'impression finale de la bibliographie.
+Il est aussi possible d'ajouter diverses paramètres dans la commande \emph{printibibliography}, comme le type (permettant de générer une ou plusieurs bibliographies en respectant la typologie bibliographique)~:
+\begin{verbatim}
+    \printbibliography[type=article, title={Articles}]
+\end{verbatim}
+
+Supposons que l'on veuille une bibliographie thématique. Pour cela, on va utiliser le champ keyword à préciser dans les entrées~:
+
+\begin{verbatim}
+    \printbibliography[keyword=general, title={Ouvrages généraux}]
+\end{verbatim}
+
+La commande précédente permet de n'imprimer que les ouvrages dont la valeur du champ keyword est \og{}general\fg{}.
+
+\subsection{Les commandes de citation}
+
+On peut trouver trois grandes commandes de citations~: \emph{cite}, \emph{parencite}, \emph{footcite}~:
+
+\begin{enumerate}
+    \item \emph{cite} imprime la référence brute, sauf dans certains styles où cela imprime avec des crochets.
+    \item \emph{parencite} affiche la référence en la mettant entre parenthèse dans le corps du texte.
+    \item \emph{footcite} imprime la référence dans une note de bas de page. Dans le cadre d’un manuscrit de thèse en français, c’est la commande à favoriser. Il existe même d’autres commandes de citation comme autocite, qu’il est déconseillé d’utiliser. En argument de ces commandes, on mettra la clé biblatex de la référence.
+\end{enumerate}
+
+En argument de ces commandes, on mettra la clé biblatex de la référence.
+Exemple~:
+
+\begin{verbatim}
+
+Dans le fichier .bib, on a : 
+
+    @book{Exemple2024, 
+    title = {Un titre en exemple}
+    author = {Jean-Michel Exemple}
+    date = {2024}
+    }
+
+Dans le fichier .tex, on a : 
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit\footcite{Exemple2024}.
+
+\end{verbatim}
+
+On peut aussi ajouter un \og{}prénote\fg{} et un \og{}postnote\fg{} dans une note de bas de page. Pour cela on rédige de la manière suivante~: 
+
+\begin{verbatim}
+    \footcite[texte de prenote][texte de postnote]{Exemple24}
+\end{verbatim}
+
+On peut également citer plusieurs entrées pour une seule note~: 
+
+\begin{verbatim}
+    \footcite{Exemple24, Exemple23}
+\end{verbatim}
+
+Il est possible, en indiquant simplement un chiffre en argument de postnote, d'indiquer la ou les pages citées.
+
+Pour ajouter une note de bas de page sans citation, on utilisera seulement 
+
+\begin{verbatim}
+    \footnote{Un exemple de note de bas de page.}
+\end{verbatim}
+
+Il est possible d'aller plus loin encore avec notamment la commande footcites pour citer plusieurs éléments en mettant plusieurs textes entre chaque entrées. 
+
+\begin{verbatim}
+    \footcites[prenote 1][postnote 1]{Clé 1}[prenote 2][postnote 2]{Clé 2} etc. 
+\end{verbatim}
+
+% Références héritées ? Traiter un exemple ? 
+
+% Modifier les styles biblio ?
+\nocite{*}
+
+\chapter{Séance 4: Bonnes pratiques de rédaction en \LaTeX}
+
+\section{Focus: bonnes pratiques en \LaTeX}
+
+\subsection{Bonnes pratiques de rédaction}
+
+\subsubsection{Préférer la mise en sens que la mise en forme pure}
+
+Bien qu'il existe de nombreuses commandes de mise en forme du texte, il est recommandé de privilégier des commandes de mise en sens, comme \emph{emph}, plutôt que \emph{textit}, qui ont pourtant le même effet graphique.
+On pourra également se reporter à la création de commandes pour mettre en forme de manière automatisée. L'avantage de ce genre de pratiques est justement de gagner du temps et d'automatiser des tâches, particulièrement dans le cas où on aimerait modifier la mise en forme d'une commande en fonction d'un usage.
+
+Supposons qu'il soit nécessaire que la commande \emph{emph} ne mette plus en italique le texte, mais au contraire qu'elle le mette en gras. 
+Si j'ai écrit en utilisant la commande \emph{textit}, je suis coincé et je dois tout reprendre à la main. 
+Si j'ai utilisé la commande \emph{emph}, au contraire, je peux la modifier pour qu'elle se conforme à mes nouvelles attentes, et toutes les expressions mises dans cette commande s'en trouveront modifiées également dans le rendu final. 
+
+\subsubsection{Rédiger}
+
+L'écriture dans un éditeur de texte n'est pas la même que dans un traitement de texte. 
+Il est recommandé d'écrire en respectant dans la mesure du possible~: une ligne de l'éditeur = une phrase. Cela a le mérite d'être plus simple pour se relire lors de la rédaction et de garder une approche modulaire de l'écriture scientifique.
+Passer une ligne en \LaTeX n'équivaut pas à un passage de ligne dans le .pdf final. 
+Pour passer une ligne il faut laisser une ligne blanche dans l'interpréteur, pour marquer le changement de paragraphe. 
+Si on veut ajouter un saut de ligne, il faut utiliser les doubles backslash~: \textbackslash\textbackslash
+
+Également, utiliser \LaTeX~ oblige à connaître les règles de typographie française au maximum. 
+Par exemple, il faut penser à insérer soi-même des espaces insécables quand cela est nécessaire. Le ~ (tilde) est le caractère interprété par LaTeX en un espace insécable: 
+
+\begin{verbatim}
+    On écrit Louis~XIV et non Louis XIV. 
+    On l'ajoute également avant certaines ponctuations~: ici, ou
+    encore ici~?
+\end{verbatim}
+
+\section{Créer ses propres commandes}
+
+En \LaTeX, il est possible de créer ses propres commandes (et d'ailleurs de modifier des commandes déjà existantes) pour automatiser l'écriture, la mise en sens et la mise en forme. 
+
+Par exemple, en Histoire, il est très courant de devoir mobiliser les siècles. 
+Or, leur mise en forme est particulièrement pénible et rébarbative, multipliant les commandes pour respecter la typographie française. 
+Cela a donc du sens de créer une commande visant à automatiser leur rédaction.
+
+Pour cela on peut créer une nouvelle commande via la commande suivante~: 
+
+\begin{verbatim}
+    \newcommand{\siecle}[1]{\textsc{#1}\textsuperscript{e} siècle}
+    
+    [Dans le corps du texte]
+    Le \siecle{xix} est le siècle de l'industrialisation.
+    Le \siecle{xviii} est le siècle des Lumières.
+
+\end{verbatim}
+
+\newcommand{\siecle}[1]{\textsc{#1}\textsuperscript{e} siècle}
+
+Bien entendu, il est possible de modifier le comportement de commandes ou d'environnements déjà existants. Observons l'exemple suivant~:
+\begin{verbatim}
+    [Dans le préambule]
+    \usepackage{pifont} % Permet de modifier les puces des listes
+    \newenvironment{maListe}
+        {\renewcommand{\labelenumi}{\ding{47}}\begin{enumerate}}{\end{enumerate}}
+
+    [Dans le corpus du texte]
+    \begin{maListe}
+        \item Test %Produit une puce sous forme d'un crayon
+    \end{maListe}
+
+\end{verbatim}
+
+On appelle dans un premier temps un package nommé \emph{pifont} utilisé pour ajouter d'autres puces et éléments graphiques aux listes. Ensuite, on créé un nouvel environnement nommé \og{}maListe\fg{}, qui applique une modification de comportement à l'environnement \emph{enumerate}.
+
+\section{Caractères réservés et documentation du code}
+\LaTeX utilise donc un ensemble de caractère au sein de ses commandes et de ses environnement pour permettre leur interprétation et compilation.
+Ces caractères sont dits \og{} réservés \fg{}.
+Pour les faire apparaître dans le corps du texte, il faut soit les échapper (ajouter un anti-slash devant) soit utiliser des commande spécifique:\\
+\begin{itemize}
+    \item Le dièse: \# \\
+    \item Les accolades: \{\} \\
+    \item L'anti-slash:\textbackslash \\
+    \item La tilde: \textasciitilde \\
+\end{itemize}
+
+
+Par défaut LaTeX gère automatiquement les espaces insécables après la ponctuation, en français, grâce au package babel.
+Il peut néanmoins être nécessaire d'ajouter des espaces insécables avec la tilde: \~ (qui est un caractère réservé!)
+
+\subsubsection{La programmation lettrée}
+Le principe de \emph{literate programming} ou \og{}programmation lettrée\fg{} a été énoncé par Donald E. Knuth dans les années 1990.
+Il s'agit d'un paradigme de programmation qui consiste à \og{}expliquer à des êtres humains ce que nous voulons que l'ordinateur fasse \fg{}.
+Cela s'applique notamment par l'explication et le commentaire du code en langage naturel.
+
+Voir Donald E. Knuth (1992). \textit{Literate Programming}. California: Stanford University Center for the Study of Language and Information. \url{http://www.literateprogramming.com/knuthweb.pdf}\\
+
+Pour commenter son code en \LaTeX, la manière la plus courante est d'ajouter le signe \% devant chaque ligne.
+Cela indique au processeur LaTeX de ne pas exécuter la commande ou de ne pas prendre en compte la chaîne de caractères concernée.
+Par exemple:
+\begin{verbatim}
+% Ceci est un commentaire
+\end{verbatim}
+% Ceci est un commentaire
+
+Il est aussi possible, bien que plus rare, de passer en commentaire un vaste ensemble de ligne via le package \emph{comment} et son environnement correspondant:
+\begin{verbatim}
+\usepackage{comment}
+\begin{comment}
+    Ceci est un passage entier mis en commentaire
+\end{comment}
+\end{verbatim}
+
+\section{Formules mathématiques et codes informatiques}
+% pas de package spécifiques nécessaires
+Il est courant de mettre en forme les expressions mathématiques en les encadrant par des anti-slashs et des parenthèses: \(x^2 + y^2 = z^2\). La formule est ici bien mise en forme au sein du paragraphe. Nous avons donc utilisé l'échappement suivant:
+\begin{verbatim}
+    \(x^2 + y^2 = z^2\)
+\end{verbatim}
+
+Deux modes pour la mise en forme des expressions mathématiques existent: inline (dans un paragraphe) et display (hors d'un paragraphe).\\
+
+\subsection{Le mode inline}
+Le mode inline peut-être utilisé des trois manières différentes :
+\begin{verbatim}
+    \(...\)
+    $...$
+    \begin{math}...\end{math}
+\end{verbatim}
+
+Cela donne donc bien \(E=mc^2\) (échappement par parenthèses), $E=mc^2$ (échappement par le signe dollars) et \begin{math}E=mc^2\end{math} (échappement par l'environnement math).\\
+
+\subsection{Le mode display}
+
+De la même manière, le mode display peut-être utilisé des trois façons:
+
+\begin{verbatim}
+    \[...\]
+    \begin{displaymath}...\end{displaymath}
+    \begin{equation}...\end{equation}
+\end{verbatim}
+
+Voici une expression séparée du reste du texte avec l'échappement par crochets:
+\[\sqrt{x^2+1}\]
+Cela permet de mettre en évidence une formule mathématique particulière. Utilisé par les statisticiens.\\
+
+Ceci est la même chose mais avec l'environnement displaymath
+\begin{displaymath}
+\sqrt{x^2+1}
+\end{displaymath}
+
+\ldots que cela avec l'environnement equation:
+\begin{equation*}
+\sqrt{x^2+1}
+\end{equation*}
+
+
+\part*{Annexes}
+
+\appendix
+
+\addcontentsline{toc}{part}{Annexes}
+
+\printbibliography
+\addcontentsline{toc}{chapter}{Bibliographie}
+\chapter{Ma première annexe}
+\section{Première sous section d'annexe}
+Au sein des annexes, il est possible de structurer le contenu de la même manière que dans le corpus du texte mais au niveau maximal du chapitre.
+
+\section{Seconde sous-section de l'annexe}
+Seconde sous section de l'annexe
+
+\chapter{Ma deuxième annexe}
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.5]{images/latex_workflow.png}
+    \caption{Exemple d'un schéma inséré en annexe}
+    \label{fig:exemple schema annexe}
+\end{figure}
+\printglossaries
+\printindex[lieux]
+
+
+\listoffigures
+\listoftables
+\tableofcontents
+
+
+
+\end{document}

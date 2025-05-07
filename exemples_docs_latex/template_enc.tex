@@ -1,0 +1,196 @@
+% document vide aux normes de l'école pour le mémoire
+% document en un seul fichier, préférer pour les manuscrits plus longs les inclusions via \input
+
+% PREAMBULE
+
+%package obligatoire : type de document
+\documentclass[a4paper,12pt,twoside]{book}
+
+% encodage
+\usepackage{fontspec}
+
+% le package hyperref avec des options, si en local
+%\usepackage[pdfusetitle, pdfsubject ={Mémoire TNAH}, pdfkeywords={les mots-clés}]{hyperref}
+
+%avec overleaf, utiliser :
+\usepackage[xetex]{hyperref}
+\hypersetup{
+pdfauthor = {Prénom Nom},
+pdftitle = {titre},
+pdfsubject = {sujet},
+pdfkeywords = {premier mot-clé} {deuxième mot-clé} {troisième mot-clé} {etc}
+}
+
+%il faut mettre au moins une langue
+\usepackage[english,french]{babel}
+
+% configurer le document selon les normes de l'école
+\usepackage[margin=2.5cm]{geometry} %marges
+\usepackage{setspace} % espacement qui permet ensuite de définir un interligne
+\onehalfspacing % interligne de 1.5
+\setlength\parindent{1cm} % indentation des paragraphes à 1 cm
+
+\usepackage{lettrine} % lettrines (pas obligatoire)
+
+
+% bibliographie
+%\usepackage[backend=biber, sorting=nyt, style=enc,maxbibnames=10]{biblatex}
+%\addbibresource{biblio.bib}
+%\nocite{*}
+
+%si index, package pour index + makeindex
+
+% + toutes la liste des packages nécessaires à votre document (si images, tableaux, schémas, etc.)
+
+% on pourra aussi utiliser la commande mise dans l'exemple de correction du TP1 pour enlever les titres courant qui traînent sur les pages
+
+\author{Prénom Nom - M2 TNAH}
+\title{Titre du mémoire}
+
+% DOCUMENT
+\begin{document}
+	\begin{titlepage}
+		\begin{center}
+			
+			\bigskip
+			
+			\begin{large}				
+				ÉCOLE NATIONALE DES CHARTES\\
+				UNIVERSITÉ PARIS, SCIENCES \& LETTRES
+			\end{large}
+			\begin{center}\rule{2cm}{0.02cm}\end{center}
+			
+			\bigskip
+			\bigskip
+			\bigskip
+			\begin{Large}
+				\textbf{Prénom Nom}\\
+			\end{Large}
+		%selon le cas
+			\begin{normalsize} \textit{licencié.e ès lettres}\\
+				\textit{diplômé.e de master}
+			\end{normalsize}
+			
+			\bigskip
+			\bigskip
+			\bigskip
+			
+			\begin{Huge}
+				\textbf{TITRE DU MÉMOIRE}\\
+			\end{Huge}
+			\bigskip
+			\bigskip
+			\begin{LARGE}
+				\textbf{SOUS-TITRE DU MÉMOIRE}\\
+			\end{LARGE}
+			
+			\bigskip
+			\bigskip
+			\bigskip
+			\begin{large}
+			\end{large}
+			\vfill
+			
+			\begin{large}
+				Mémoire 
+				pour le diplôme de master \\
+				\og{} Technologies numériques appliquées à l'histoire \fg{} \\
+				\bigskip
+				2022
+			\end{large}
+			
+		\end{center}
+	\end{titlepage}
+	
+	\thispagestyle{empty}	
+	\cleardoublepage
+	
+	\frontmatter
+	\chapter{Résumé}
+	\medskip
+	Résumé du mémoire en français. Cette page ne doit pas dépasser une page.\\
+	
+	\textbf{Mots-clés~:} une liste de mots-clés~; séparés par des points-virgules.
+	
+	\textbf{Informations bibliographiques~:} Prénom Nom, \textit{Titre du mémoire. Sous-titre du mémoire}, mémoire de master \og{}Technologies numériques appliquées à l'histoire\fg{}, dir. [Noms des directeurs], École nationale des chartes, 2022.
+	
+	\chapter{Remerciements}
+	
+	\lettrine{M}es remerciements vont tout d'abord à\dots
+	
+	%bibliographie ici
+	%\printbibliography
+	
+	\chapter{Introduction}
+	
+	\thispagestyle{empty}
+	\cleardoublepage
+	
+	\mainmatter
+	
+	% là, le corps du mémoire, généralement TROIS parties
+	\part{Une partie}
+	
+	\chapter{Un chapitre}
+	
+	\section{Présentation matérielle du mémoire}
+	
+	Recto verso. Taille 12, en police Time New Roman ou équivalent. Le texte doit être justifié ; les marges sont de 2.5 cm. L'interligne doit être fixé à 1.5 ; les paragraphes indentés à 1 cm. Toute citation longue, de plus de trois lignes, doit apparaître en retrait, sans guillemet (environnement \texttt{quotation} en \LaTeX ).
+	
+	\chapter{Un autre chapitre}
+	
+	\section{Structuration du mémoire}
+	
+	Le mémoire se structure en plusieurs parties :
+	\begin{enumerate}
+	    \item tout d'abord, les pièces liminaires : page de titre, résumé, remerciements, bibliographie, introduction
+	    \item ensuite, le corps du texte, suivi d'une conclusion
+	    \item après, les annexes (documentation, extraits de code, etc.)
+	    \item enfin, les pièces finales : index (si besoin), glossaire (si besoin) ; tables (des figures et des tables, si nécessaire) ; table des matières
+	\end{enumerate}
+	
+	Ce mémoire s'accompagne d'une autre partie très importante : les \textbf{données}.
+	
+	\section{Les données}
+	
+	Elles constituent une partie primordiale du travail à rendre. Ce sont :
+	\begin{itemize}
+	    \item les données traitées (textes, images, vidéos, BDD, etc.)
+	    \item les scripts de traitement
+	    \item la documentation associée aux données et au script
+	    \item tout autre document qui semble nécessaire au traitement du sujet.
+	\end{itemize}
+	
+	Ces données doivent être ordonnées et accompagnées d'un fichier \texttt{lisezMoi} (format \texttt{.txt} ou \texttt{.md}), présent à la racine du dossier contenant les données. Ce fichier doit décrire l'arborescence des fichiers et dossiers et la fonction de chacun des fichiers.
+	
+	Le principe important à retenir est celui de la \textbf{reproductibilité} du travail.
+	
+	\part{Une autre partie}
+	
+	%etc.
+	
+	
+	\chapter*{Conclusion}
+	\addcontentsline{toc}{chapter}{Conclusion}
+	
+	%les annexes
+	\appendix
+	\chapter{Première annexe}
+	
+	\backmatter
+
+% index à mettre ici si index	
+%	\printindex
+
+%glossaire si glossaire
+%	\printglossaries
+
+% si figures
+%	\listoffigures
+
+%si tables
+%	\listoftables
+
+	\tableofcontents
+	
+\end{document}

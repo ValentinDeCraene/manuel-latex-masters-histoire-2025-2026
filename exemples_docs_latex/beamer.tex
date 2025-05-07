@@ -1,0 +1,288 @@
+%Penser à dupliquer (copy) le template pour chaque nouveau projet
+\documentclass[dvipsnames]{beamer}
+
+%appel des packages utilisés:
+%génération de schéma et de modélisation de données en LaTeX
+\usepackage{tikz}
+%modification du layout et gestion des couleurs
+\usepackage{geometry,xcolor}
+%utilisation du thème beaver pour beamer
+\usepackage{beamercolorthemebeaver}
+%encodage des fonts
+\usepackage[T1]{fontenc}
+%encodage UTF-8
+\usepackage[utf8]{inputenc}
+%typographie française et "anglaise"
+\usepackage[english, french]{babel}
+%gestion et mise en forme des codes informatiques
+\usepackage{listings}
+%mise en forme des citations
+\usepackage[babel]{csquotes}
+
+%paramètres beamer de thèmes et couleurs
+\useoutertheme[width=20mm]{sidebar}
+\usetheme{CambridgeUS}
+\usecolortheme{beaver}
+
+%modifications et personnalisation de quelques paramètres
+\setbeamercolor{title in sidebar}{fg=black}
+\setbeamercolor{author in sidebar}{fg=gray}
+\setbeamercolor{section in sidebar}{fg=red}
+\setbeamercolor{item}{fg=red}
+\geometry{paperwidth=148mm,paperheight=96mm}
+
+%métadonnées du document
+\title{\textbf{Introduction à \LaTeX pour les sciences historiques\\}}
+\subtitle{U.E Outils Numériques - master Histoire Européenne, université de Lille\\
+2024/2025}
+%sous-titre visible uniquement sur la slide d'introduction pour dégager de l'espace dans l'onglet de nav
+\author{De Craene Valentin
+\thanks{Ingénieur d'études - humanités numériques, chargé du traitement des données scientifiques, MESHS-CNRS (UAR 3185). @: valentin.de-craene@univ-lille.fr}\\}
+}
+
+%date non normalisée pour les présentations orales, sinon préférer ISO 8601 (AAAA-MM-JJTHH:MM:SS,ss-/+FF:ff)
+\date{04/02/2025}
+
+
+
+
+\begin{document}
+
+%masquer la barre inférieure de la première frame
+{
+\setbeamertemplate{footline}{}
+\begin{frame}\titlepage
+\end{frame}
+}
+
+%Différents modèles de frame utilisés régulièrement plus bas
+
+%section (niveau 1) apparaissant dans la TOC et l'onglet de navigation gauche
+%possibilité d'ajouter des \subsection{}
+
+\section{Présentation et introduction}
+\begin{frame}{}
+    
+
+\begin{itemize}
+\item Présentation générale\\~\ 
+\item Rapide tour de table: identité, sujet d'étude, connaissance a priori de \LaTeX~ \\~\ 
+    \item Introduction générale au cours et objectifs~:
+    \begin{enumerate}
+        \item Découvrir l'intérêt de \LaTeX pour les SHS
+        \item Comprendre les enjeux de l'édition numériques des écrits scientifiques et les principes fondamentaux du balisage des textes
+        \item Savoir rédiger un document scientifique en \LaTeX~: typographie, structuration et apparat critique\\~\ 
+    \end{enumerate}
+\item Pourquoi un cours sur \LaTeX~?
+\begin{enumerate}
+    \item Compétence valorisable et valorisante dans le monde académique
+    \item Langage informatique incontournable dans l'ingénierie de la recherche
+    \item \og{}Amour du beau document\fg{} (Valentin Mériaux, doctorant à l'IRHiS)
+\end{enumerate}
+\end{itemize}
+\end{frame}
+
+\section{Pourquoi rédiger en \LaTeX~?}
+
+\begin{frame}{Qu'est-ce que \LaTeX~?}
+%ajout du titre de la frame pour le rendre visible (mise en forme non sémantique)
+    \textbf{Qu'est-ce que \LaTeX~?}\\~\
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.4]{images/schéma_LaTeX.png}
+    \caption{LaTeX en un schéma}
+    \label{fig:schema_latex}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Qu'est-ce que \LaTeX ?}
+%ajout du titre de la frame pour le rendre visible (mise en forme non sémantique)
+    \textbf{Qu'est-ce que \LaTeX ?}\\~\
+
+%block d'emphase visuelle    
+\begin{block}{Eric Guichard, \textit{\LaTeX~ pour les littéraires}, Lyon, 2022}
+On reconnaît à LATEX deux qualités : c'est un outil fiable, aux résultats esthétiques. On lui reproche aussi d'être contraignant, de solliciter beaucoup de culture. Je montrerai que LATEX est souple, flexible et qu'\textbf{il renvoie non pas à une culture informatique, mais érudite : propre au
+savoir éditorial, qui fait écho à celle des premiers humanistes} [\ldots]
+\end{block}
+\end{frame}
+
+\begin{frame}{Qu'est-ce que \LaTeX ?}
+%ajout du titre de la frame pour le rendre visible (mise en forme non sémantique)
+    \textbf{Qu'est-ce que \LaTeX ?}\\~\
+
+\begin{itemize}
+    \item \LaTeX =  langage + \og{}processeur logiciel\fg{} pour baliser et mettre en forme du texte \\
+    \item \LaTeX = balisage et structuration sémantique du texte (donner du sens à la structure) \\
+    \item \LaTeX = communauté d'utilisateurs (cf forums \url{https://tex.stackexchange.com/})\\
+    \item \LaTeX (langage) =  libre, open source, modulaire et (inégalement) répandu dans la recherche en SHS \\
+    \item \LaTeX = changement de paradigme, du WYSIWYG (\textit{What You See Is What You Get}) au WYSIWYM (\textit{What You See Is What You Mind})
+\end{itemize}
+\end{frame}
+
+\begin{frame}{\LaTeX et les logiciels de traitement de texte, un bref historique}
+%ajout du titre de la frame pour le rendre visible (mise en forme non sémantique)
+    \textbf{\LaTeX et les logiciels de traitement de texte, un bref historique}:\\~\
+%liste d'éléments non ordonnée    
+    \begin{itemize}
+        \item 1968: D. Knuth, \textit{The Art of Computer Programming}: \textit développement d'un \textit{digital typesetting system} après déception du travail d'édition de ses articles  \\
+        \item 1978: formalisation et 1er version de TeX par D. Knuth \\
+        \item 1986: adaptation de TeX aux besoins des littéraires par Leslie Lamport (Standford) \\
+        \item Fin 1990' / 2000': développement de distributions \LaTeX grand public (TeXStudio, TeXMaker, \ldots)\\
+        \item 2018 et 2021: Premier et Second Plan National pour la Science Ouvert: intérêt renforcé pour les processus ouvert d'édition scientifique
+        \item 2023~: l'éditeur en ligne Overleaf revendique 11 millions d'utilisateurs
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{\LaTeX~: les pours et les contres}
+%ajout du titre de la frame pour le rendre visible (mise en forme non sémantique)
+    \textbf{\LaTeX~: les pours et les contres}\\~\
+%liste d'éléments non ordonnée    
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{itemize}
+            \item Édition scientifique (quasi) professionnelle
+            \item Structuration sémantique et séparation du fond et de la forme
+            \item Une grande flexibilité et personnalisation (système de \textit{packages} développé suivant les besoins des communautés car code ouvert)
+            \item Communauté dynamique dans les SHS (édition des sources anciennes,...)
+        \end{itemize}
+    
+    \column{0.5\textwidth}
+    \begin{itemize}
+        \item \og{}Coût d'entrée\fg{} important (apprentissage et compréhension)
+        \item Effort pour se départir de la logique du traitement de texte
+        \item Une capacité à recherche une solution en autonomie (lire et comprendre la documentation)
+        \item Diffusion encore restreinte dans les pratiques professionnelles...
+    \end{itemize}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{\LaTeX~: les pours et les contres}
+%ajout du titre de la frame pour le rendre visible (mise en forme non sémantique)
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.65]{images/latex_word.png}
+    \caption{\LaTeX~ vs Word (ou autres logiciels WYSIWYG)}
+    \label{fig:enter-label}
+\end{figure}
+\end{frame}
+
+
+\section{L'éditeur Overleaf: efficacité et simplicité}
+
+\begin{frame}{\LaTeX~ et ses interpréteurs-éditeurs: fonctionnement}
+%ajout du titre de la frame pour le rendre visible (mise en forme non sémantique)
+    \textbf{\LaTeX~ et ses interpréteurs-éditeurs: fonctionnement}\\~\
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.5]{images/latex_workflow.png}
+    \caption{Fonctionnement général de \LaTeX: rédaction, compilation, export PDF}
+    \label{fig:enter-label}
+\end{figure}
+\end{frame}
+
+\begin{frame}{\LaTeX~ et ses interpréteurs-éditeurs: fonctionnement}
+%ajout du titre de la frame pour le rendre visible (mise en forme non sémantique)
+    \textbf{\LaTeX~ et ses interpréteurs-éditeurs}\\~\
+%liste d'éléments non ordonnée    
+    \begin{itemize}
+        \item Rédaction: respect des règles du langage et des commandes (environnements, imbrication, logique formelle). Besoin d'un \textbf{éditeur}. \\~\ 
+        \item Compilation: interprétation du code et génération d'une sortie PDF suivant un ensemble de paramètre. Besoin d'un \textbf{compilateur}. \\~\ 
+        \item Document PDF: résultat de la compilation. Besoin d'une \textbf{visionneuse PDF}. \\~\ 
+    \end{itemize}
+%block d'emphase visuelle    
+\begin{block}{ }
+Pour une installation locale, ces trois éléments sont proposés par des \textbf{distributions} sous forme de logiciels (ex: TeXLive, TeXMaker, TeXStudio). Nous travaillerons avec l'éditeur en ligne Overleaf ne nécessitant pas d'installation. Cf \url{https://www.overleaf.com/}.
+\end{block}
+\end{frame}
+
+\begin{frame}{Overleaf: fonctionnalités générales}
+%ajout du titre de la frame pour le rendre visible (mise en forme non sémantique)
+    \textbf{Overleaf: fonctionnalités générales et avantages}\\~\
+%liste d'éléments non ordonnée    
+    \begin{itemize}
+        \item Éditeur-interpréteur sans installation, gratuit et collaboratif \\~\ 
+        \item Excellente documentation en anglais pas à pas (cf \url{https://www.overleaf.com/learn/latex/Tutorials}) \\~\ 
+        \item Très large communauté d'utilisateurs échangeant leurs modèles (cf \url{https://www.overleaf.com/latex/templates})\\~\
+        \item Interface moderne et plus \textit{user-friendly} que la plupart des distributions locales (auto-complétion, raccourcis, interface visuelle)\\~\ 
+        \item \textbf{Limites}: abonnement payant pour travail collaboratif sans limites ; entièrement en ligne, service distant...
+    \end{itemize}
+\end{frame}
+
+
+
+\section{Programme de la formation et méthode de travail}
+
+\begin{frame}{Méthode de formation}
+%ajout du titre de la frame pour le rendre visible (mise en forme non sémantique)
+    \textbf{Méthode de formation pour ce cours}\\~\
+%liste d'éléments non ordonnée    
+    \begin{itemize}
+        \item Prise en main immédiate avec temps de manipulations réguliers \\~\ 
+        \item Reproduction pas à pas des commandes pour générer le document d'introduction à \LaTeX\\~\ 
+        \item Mise à disposition du support de formation et partage du document de formation entièrement mis en forme \textbf{à l'issue des 4 séances}.\\~\
+    \end{itemize}
+%block d'emphase visuelle    
+\end{frame}
+
+\begin{frame}{Évaluation et attendus}
+\textbf{Évaluation et attendus}: rédaction d'un document encodé en \LaTeX~\\~\
+\begin{itemize}
+    \item Document scientifique personnel de 5 à 10 pages~: rapport d'étape, introduction de votre mémoire, dossier d'U.E,...\\~\
+    \item Forme du rendu~: projet Overleaf (partage à l'adresse valentin.de-craene@univ-lille.fr)\\~\
+    \item Date limite~: à déterminer\\~\
+\end{itemize}
+\begin{block}{N.B.}
+    Le but n'est pas de vous donner du travail supplémentaire mais de vous faire travailler sur un document utile que vous possédez déjà !
+\end{block}
+\end{frame}
+\begin{frame}{Critères}
+\textbf{Critères d'évaluations (une note sur 20)}\\~\ 
+    \begin{enumerate}
+        \item Usage raisonné des \textbf{commandes typographiques} en \LaTeX~: \textbf{Séance 1}
+        \item Utilisation des \textbf{environnements} adéquats à votre document (listes, énumérations, images, tableaux,...): voir \textbf{Séance 1}
+        \item Respect de la \textbf{structure} d'un projet \LaTeX~: main.tex, dossiers bib, images, support, data,...: voir \textbf{Séance 2}
+        \item Structuration et \textbf{arborescence} logique du document: voir Séance 2
+        \item Ajout de \textbf{notes de bas de page} (footnote et/ou footcite avec fichier .bib) et d'une \textbf{bibliographie}~: voir \textbf{Séance 3}
+        \item \textbf{Initiatives complémentaires}~: génération d'un index, d'un glossaire, d'une bibliographie thématisée, support de présentation Beamer, ajout d'annexes, ajout d'une ou plusieurs tables des figures ou matières, usages de paquets pour des besoins spécifiques (ex~: édition de sources,...): voir \textbf{Séance 4}
+    \end{enumerate}
+\end{itemize}
+    
+\end{frame}
+
+%création d'une frame dont le titre apparait en métadonnées
+\begin{frame}{Programme du cours}
+%ajout du titre de la frame pour le rendre visible (mise en forme non sémantique)
+%liste d'éléments non ordonnée    
+    \begin{itemize}
+        \item Séance 1, commandes typographiques et gestion des contenus
+        \begin{itemize}
+            \item Écrire en \LaTeX
+            \item Gestion des environnements~: tables, figures et listes
+        \end{itemize}
+        \item Séance 2, de la gestion à la structuration
+        \begin{itemize}
+            \item Structurer sa thèse, son mémoire ou son rapport
+            \item Gestion des packages
+            \item Enrichir le document: glossaire, acronymes, index
+        \end{itemize}
+        \item Séance 3, bibliographie
+        \begin{itemize}
+            \item Automatiser la génération bibliographique
+            \item Gestion des notes de bas de page
+            \item Ajouter et structurer des annexes
+        \end{itemize}
+        \item Séance 4, bonnes pratiques et usages (plus) avancés
+        \begin{itemize}
+            \item Bonnes pratiques et la programmation lettrée
+            \item Continuer de se former à \LaTeX~: documentation et forums
+            \item Pour aller plus loin: Beamer (vos pptx en \LaTeX !), TikZ (schémas scientifiques en \LaTeX),...
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+\begin{frame}{Contacts}
+\begin{block}{ }
+    Support de présentation rédigé en \LaTeX~ via Beamer
+\end{block}
+\end{frame}
+
+\end{document}
